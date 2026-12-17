@@ -5,18 +5,10 @@
 (function () {
   'use strict';
 
-  var TOTAL = 26; // ثواني المرجع
+  var TOTAL = 18.5; // طول الشريط الزمني بالثواني
 
   var film   = document.getElementById('film');
   var stage  = document.getElementById('stage');
-  var intro  = document.getElementById('intro');
-  var label  = document.querySelector('.intro-label');
-  var bubble = document.getElementById('bubble');
-  var typing = document.getElementById('typing');
-  var introHint = document.getElementById('introHint');
-  var reveal = document.getElementById('reveal');
-  var revealText = document.getElementById('revealText');
-  var site   = document.getElementById('site');
   var nav    = document.getElementById('nav');
   var hero   = document.getElementById('hero');
   var heroMicro = document.querySelector('.hero-micro');
@@ -92,18 +84,40 @@
   var isMobile = window.matchMedia('(max-width: 759px)').matches;
 
   /* ---------- قياسات ---------- */
-  var railW = 0, itemW = 0, stepW = 0;
+  var railW = 0, itemW = 0, stepW = 0, svhPx = 0;
+
+  /* ارتفاع الفيو-بورت الصغير (svh) ثابت ومش بيتغير لما شريط سفاري يختفي،
+     فبنقيسه مرة واحدة ونحسب بيه تقدّم المشهد بدل window.innerHeight. */
+  var probe = document.createElement('div');
+  probe.setAttribute('aria-hidden', 'true');
+  probe.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:100vh;height:100svh;visibility:hidden;pointer-events:none;z-index:-1';
+  document.documentElement.appendChild(probe);
+
+  function measureViewport() {
+    var h = probe.offsetHeight;
+    svhPx = h > 0 ? h : window.innerHeight;
+  }
+
   function measure() {
+    measureViewport();
     if (!railItems.length) return;
+    var w = railItems[0].offsetWidth;
+    if (!w) return;               /* الرَّف مخفي دلوقتي — نسيب القياسات اللي معانا */
     railW = rail.clientWidth;
-    itemW = railItems[0].offsetWidth;
+    itemW = w;
     var gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 14;
     stepW = itemW + gap;
   }
   measure();
+  /* شريط سفاري لما بيفتح/يقفل بيغيّر الارتفاع بس. إعادة الرسم وقتها كانت
+     بتعمل قفزة في المشهد، فبنتجاهل تغيّر الارتفاع ونرسم لما العرض يتغيّر. */
+  var lastW = window.innerWidth;
   window.addEventListener('resize', function () {
+    if (Math.abs(window.innerWidth - lastW) < 1) return;
+    lastW = window.innerWidth;
     measure();
     isMobile = window.matchMedia('(max-width: 759px)').matches;
+    update();
   });
   if (window.ResizeObserver) {
     new ResizeObserver(function () { measure(); if (!document.documentElement.classList.contains('preview')) update(); }).observe(rail);
@@ -117,90 +131,42 @@
   var target = 0, lastIndex = -1, lastActive = '';
 
   function readScroll() {
-    var total = film.offsetHeight - window.innerHeight;
+    var vh = svhPx || window.innerHeight;
+    var total = film.offsetHeight - vh;
     if (total <= 0) { target = 0; return; }
     target = clamp((window.scrollY - film.offsetTop) / total, 0, 1);
   }
 
   /* ---------- الرسم ---------- */
-  function render(p) {
+    function render(p) {
     var s = p * TOTAL;
 
-    /* ===== 0–4.4 : العميل ===== */
-    var introOn = s < 4.6;
-    show(intro, introOn);
-    if (introOn) {
-      intro.style.opacity = 1 - ease(seg(s, 4.1, 4.5));
-      var lb = ease(seg(s, 0.12, 0.6));
-      label.style.opacity = lb;
-      label.style.transform = 'translateY(' + (6 * (1 - lb)) + 'px)';
-
-      var tb = seg(s, 0.2, 0.4) - seg(s, 0.82, 0.98);
-      typing.style.opacity = clamp(tb, 0, 1);
-
-      var bb = ease(seg(s, 0.85, 1.5));
-      bubble.style.opacity = bb;
-      bubble.style.transform = 'translateY(' + (16 * (1 - bb)) + 'px) scale(' + (0.98 + 0.02 * bb) + ')';
-
-      var hint = ease(seg(s, 1.9, 2.5)) * (1 - ease(seg(s, 3.6, 4.0)));
-      introHint.style.opacity = hint;
-    }
-
-    /* ===== 4.4–5.6 : تنفيذنا ===== */
-    var revOn = s > 4.3 && s < 5.7;
-    show(reveal, revOn);
-    if (revOn) {
-      var rin = ease(seg(s, 4.42, 4.72));
-      var rout = ease(seg(s, 5.1, 5.45));
-      reveal.style.opacity = rin * (1 - rout);
-      revealText.style.transform = 'scale(' + (1.06 - 0.06 * rin + 0.02 * rout) + ') translateY(' + (10 * (1 - rin) - 14 * rout) + 'px)';
-    }
-
-    /* ===== 4.9+ : نافذة الموقع بتطلع من تحت ===== */
-    var rise = ease(seg(s, 4.9, 5.95));
-    site.style.transform = 'translateY(' + ((1 - rise) * 100) + '%)';
-    show(site, s > 4.85);
-
-    if (s <= 4.85) return;
-
-    nav.style.opacity = ease(seg(s, 5.7, 6.1));
-
-    /* ===== 5.6–7.6 : الغلاف ===== */
-    var heroOn = s < 8.0;
+    /* ===== 0–2.6 : الغلاف — ظاهر كامل من أول لحظة ===== */
+    var heroOn = s < 2.5;
     show(hero, heroOn);
     if (heroOn) {
-      var hin = 1 - ease(seg(s, 7.4, 7.9));
-      hero.style.opacity = hin;
-      hero.style.transform = 'translateY(' + (-24 * (1 - hin)) + 'px)';
-
-      var m1 = ease(seg(s, 5.25, 5.75));
-      heroMicro.style.opacity = m1;
-      heroMicro.style.transform = 'translateY(' + (10 * (1 - m1)) + 'px)';
-
-      var w1 = ease(seg(s, 5.35, 6.05));
-      wordmark.style.opacity = w1;
-      wordmark.style.transform = 'translateY(' + (26 * (1 - w1)) + 'px) scale(' + (1.04 - 0.04 * w1) + ')';
-
-      var v1 = ease(seg(s, 5.55, 6.5));
-      vitrine.style.opacity = v1;
-      vitrine.style.transform = 'translateY(' + (36 * (1 - v1)) + 'px) scale(' + (0.96 + 0.04 * v1) + ')';
-
-      var st1 = ease(seg(s, 6.15, 6.95));
-      stepin.style.opacity = st1;
-      stepin.querySelector('i').style.height = (10 + 40 * st1) + 'px';
-      heroFoot.style.opacity = ease(seg(s, 6.0, 6.6));
+      var drift = ease(seg(s, 0, 1.7));
+      var hOut = ease(seg(s, 2.25, 2.45));
+      hero.style.opacity = 1 - hOut;
+      hero.style.transform = 'translateY(' + (-26 * hOut) + 'px)';
+      heroMicro.style.transform = 'translateY(' + (-6 * drift) + 'px)';
+      wordmark.style.transform = 'translateY(' + (-14 * drift) + 'px)';
+      vitrine.style.transform = 'translateY(' + (-8 * drift) + 'px) scale(' + (1 + 0.015 * drift) + ')';
+      var cue = 1 - ease(seg(s, 0.12, 0.8));
+      stepin.style.opacity = cue;
+      heroFoot.style.opacity = cue;
     }
 
-    /* ===== 7.6–12.0 : الرَّف ===== */
-    var railOn = s > 7.5 && s < 12.1;
+    /* ===== 2.3–6.6 : الرَّف ===== */
+    var railOn = s > 1.85 && s < 6.6;
     show(rail, railOn);
     if (railOn) {
-      var rin2 = ease(seg(s, 7.6, 8.1));
-      var rout2 = 1 - ease(seg(s, 11.7, 12.05));
+      var rin2 = ease(seg(s, 1.9, 2.4));
+      var rout2 = 1 - ease(seg(s, 6.45, 6.58));
       rail.style.opacity = rin2 * rout2;
       rail.style.transform = 'translateY(' + (26 * (1 - rin2)) + 'px)';
 
-      var railP = seg(s, 7.7, 11.6);
+      var railP = seg(s, 2.05, 5.85);
       var posRaw = railP * (MENU.length - 1);
       var iR = Math.floor(posRaw), frR = posRaw - iR;
       var frE = clamp((frR - 0.12) / 0.76, 0, 1);
@@ -231,46 +197,44 @@
       }
     }
 
-    /* ===== 12.0–20.5 : تفاصيل الطبق ===== */
-    var detOn = s > 11.95 && s < 20.6;
+    /* ===== 6.4–15 : تفاصيل النوع ===== */
+    var detOn = s > 5.95 && s < 14.72;
     show(detail, detOn);
     if (detOn) {
-      var din = ease(seg(s, 12.0, 12.6));
-      var dout = 1 - ease(seg(s, 20.2, 20.55));
-      detail.style.opacity = din * dout;
-      detail.style.transform = 'translateX(' + (34 * (1 - din) - 34 * (1 - dout)) + 'px)';
+      var din = ease(seg(s, 6.0, 6.5));
+      detail.style.opacity = din;
+      detail.style.transform = 'translateX(' + (34 * (1 - din)) + 'px)';
 
-      var sub = seg(s, 12.55, 20.2) * (slides.length - 1);
+      var sub = seg(s, 6.7, 14.0) * (slides.length - 1);
       for (var k = 0; k < slides.length; k++) {
         var local = sub - k;
-        var vis = clamp(1 - Math.max(0, Math.abs(local) - 0.4) * 2.4, 0, 1);
+        /* اللي جاي بيطفى فوق اللي قبله وهو كامل، فمفيش لحظة المشهد بيعتم */
+        var vis = clamp((local + 0.16) / 0.16, 0, 1) * (1 - clamp((local - 0.92) / 0.2, 0, 1));
         slides[k].style.opacity = vis;
         slides[k].style.transform = 'translateX(' + (-local * 60) + 'px)';
         slides[k].style.pointerEvents = Math.abs(local) < 0.5 ? 'auto' : 'none';
       }
     }
 
-    /* ===== 20.5–26 : الإغلاق ===== */
-    var closeOn = s > 20.45;
+    /* ===== 14.9–20.5 : الإغلاق ===== */
+    var closeOn = s > 14.05;
     show(close, closeOn);
     if (closeOn) {
-      close.style.opacity = ease(seg(s, 20.5, 21.1));
-      var cs = 1.12 - 0.12 * ease(seg(s, 20.5, 26));
+      close.style.opacity = ease(seg(s, 14.1, 14.7));
+      var cs = 1.12 - 0.12 * ease(seg(s, 14.5, 18.5));
       closeImg.style.transform = 'scale(' + cs + ')';
-      var ct = ease(seg(s, 21.0, 21.9));
+      var ct = ease(seg(s, 14.9, 15.7));
       closeTitle.style.opacity = ct;
       closeTitle.style.transform = 'translateY(' + (26 * (1 - ct)) + 'px)';
-      closeMicro.style.opacity = ease(seg(s, 21.4, 22.0));
-      strip2.style.opacity = ease(seg(s, 21.2, 21.8));
-      if (closeOn) {
-        for (var q = 0; q < strip2Items.length; q++) {
-          strip2Items[q].className = q === MENU.length - 1 ? 'on' : '';
-        }
+      closeMicro.style.opacity = ease(seg(s, 15.3, 15.9));
+      strip2.style.opacity = ease(seg(s, 15.1, 15.7));
+      for (var q = 0; q < strip2Items.length; q++) {
+        strip2Items[q].className = q === MENU.length - 1 ? 'on' : '';
       }
     }
 
     /* ===== النافبار: التنقّل النشط ===== */
-    var active = s < 12.0 ? 'rail' : (s < 20.6 ? 'index' : 'rail');
+    var active = s < 6.55 ? 'rail' : (s < 14.4 ? 'index' : 'rail');
     if (active !== lastActive) {
       lastActive = active;
       navRail.className = active === 'rail' ? 'on' : '';
@@ -278,7 +242,6 @@
     }
   }
 
-  /* ---------- الربط بالسكرول ---------- */
   function update() {
     readScroll();
     render(target);
@@ -293,8 +256,14 @@
       document.documentElement.classList.add('preview');
       render(clamp(parseFloat(qp), 0, 1));
     } else {
-      window.addEventListener('scroll', update, { passive: true });
-      window.addEventListener('resize', update);
+      /* رسمة واحدة لكل فريم بدل رسمة على كل حدث سكرول (ده كان بيهنّج الآيفون) */
+      var ticking = false;
+      function onScroll() {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(function () { ticking = false; update(); });
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
       update();
     }
   }
