@@ -9,13 +9,6 @@
 
   var film   = document.getElementById('film');
   var stage  = document.getElementById('stage');
-  var intro  = document.getElementById('intro');
-  var label  = document.querySelector('.intro-label');
-  var bubble = document.getElementById('bubble');
-  var typing = document.getElementById('typing');
-  var introHint = document.getElementById('introHint');
-  var reveal = document.getElementById('reveal');
-  var revealText = document.getElementById('revealText');
   var site   = document.getElementById('site');
   var nav    = document.getElementById('nav');
   var hero   = document.getElementById('hero');
@@ -125,28 +118,8 @@
 
   /* ---------- الرسم ---------- */
   function render(p) {
-    var s = p * TOTAL;
-
-    /* ===== 0–4.4 : العميل ===== */
-    var introOn = s < 4.6;
-    show(intro, introOn);
-    if (introOn) {
-      intro.style.opacity = 1 - ease(seg(s, 4.1, 4.5));
-      /* سطر العميل والفقاعة ظاهرين من الأول — مش مربوطين بالسكرول */
-
-      var hint = ease(seg(s, 1.9, 2.5)) * (1 - ease(seg(s, 3.6, 4.0)));
-      introHint.style.opacity = hint;
-    }
-
-    /* ===== 4.4–5.6 : تنفيذنا ===== */
-    var revOn = s > 4.3 && s < 5.7;
-    show(reveal, revOn);
-    if (revOn) {
-      var rin = ease(seg(s, 4.42, 4.72));
-      var rout = ease(seg(s, 5.1, 5.45));
-      reveal.style.opacity = rin * (1 - rout);
-      revealText.style.transform = 'scale(' + (1.06 - 0.06 * rin + 0.02 * rout) + ') translateY(' + (10 * (1 - rin) - 14 * rout) + 'px)';
-    }
+    /* الفيلم بيبدأ من الغلاف على طول — مفيش مقدمة ولا شاشة "تنفيذنا" */
+    var s = 6.95 + p * (TOTAL - 6.95);
 
     /* ===== 4.9+ : نافذة الموقع بتطلع من تحت ===== */
     var rise = ease(seg(s, 4.9, 5.95));
