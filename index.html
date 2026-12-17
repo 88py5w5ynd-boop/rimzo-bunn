@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A0A0B'/%3E%3Ctext x='16' y='23' font-size='17' font-family='serif' text-anchor='middle' fill='%23C08A3E'%3E%D8%A8%3C/text%3E%3C/svg%3E">
 <meta name="theme-color" content="#0A0A0B">
 <title>بنّ — محمصة قهوة مختصة</title>
 <meta name="description" content="بنّ، محمصة قهوة مختصة في وسط البلد. أنواع البن، درجات التحميص، اشتراك شهري، وفروع.">
@@ -657,6 +658,14 @@ html.preview body::after{opacity:.055}
 
 /* تباين أعلى للنصوص الصغيرة على الخلفية الغامقة (>= 4.5:1) */
 .hero-foot span,.book .field>span,.book .form-note,.foot-year,.info h3,.index-strip,.stepin span{color:#8B8780}
+
+/* مساحات ضغط ٤٤px+ */
+.nav-links a,.nav-cta,.link{display:inline-flex;align-items:center;min-height:44px}
+.nav-links a{padding:0 10px}
+.field select{min-height:44px}
+.rail-meta,.rail-meta *,.rail-facts dt,.rail-facts dd,.slide-price small,.rail-price small,.detail dt,.note,.detail dd small{color:#8B8780}
+.btn-outline,.back{display:inline-flex;align-items:center;min-height:44px}
+.back{padding:0 4px}
 </style>
 </head>
 <body>
@@ -667,7 +676,7 @@ html.preview body::after{opacity:.055}
           <a href="#rail" class="on" id="navRail">الأنواع</a>
           <a href="#rail" id="navIndex">التحميص</a>
         </nav>
-        <span class="nav-col">الأنواع 01</span>
+        <span class="nav-col">الأنواع ٠١</span>
         <a class="nav-cta" href="#booking">اشترك</a>
       </header>
 
@@ -687,7 +696,7 @@ html.preview body::after{opacity:.055}
              srcset="assets/img/webp/shelf-400.webp 400w, assets/img/webp/shelf-800.webp 800w"
              sizes="(max-width:640px) 86vw, 330px" alt="أكياس بن وجرار على رف خشب في محمصة بنّ"></figure>
         <div class="stepin"><span>ادخل</span><i></i></div>
-        <div class="hero-foot"><span>من 8 الصبح</span><span>لحد 11 بالليل</span></div>
+        <div class="hero-foot"><span>من ٨ الصبح</span><span>لحد ١١ بالليل</span></div>
       </section>
 
       <!-- 7.6–12.0s : الرَّف -->
@@ -725,7 +734,7 @@ html.preview body::after{opacity:.055}
             <dt>المزرعة</dt><dd id="railCat">يرقاتشيف</dd>
             <dt>التحميص</dt><dd id="railSize">فاتح</dd>
           </dl>
-          <div class="rail-price"><b id="railPrice" data-price="ethiopia" data-fmt="lat-unit">340 ج.م</b></div>
+          <div class="rail-price"><b id="railPrice" data-price="ethiopia" data-fmt="ar-unit">٣٤٠ ج.م</b></div>
           <button class="btn-outline" type="button" id="railCta">اطلبه</button>
         </div>
 
@@ -745,7 +754,7 @@ html.preview body::after{opacity:.055}
               <p class="micro"><bdi dir="ltr">01 / 08</bdi> · فاتح</p>
               <h2 class="slide-name">إثيوبيا</h2>
               <p class="slide-sub">يرقاتشيف</p>
-              <p class="slide-price"><span data-price="ethiopia" data-fmt="lat-unit">340 ج.م</span><small>250 جم</small></p>
+              <p class="slide-price"><span data-price="ethiopia" data-fmt="ar-unit">٣٤٠ ج.م</span><small>٢٥٠ جم</small></p>
               <p class="slide-desc">بن يرقاتشيف من إثيوبيا، تحميص فاتح. ياسمين وخوخ وشاي في الفنجان، حموضة عالية وقوام خفيف.</p>
               <ul class="slide-specs">
                 <li>مغسول</li>
@@ -754,7 +763,7 @@ html.preview body::after{opacity:.055}
               </ul>
               <dl class="rows">
                 <div><dt>الأصل</dt><dd>يرقاتشيف، إثيوبيا</dd></div>
-                <div><dt>الحجم</dt><dd>250 جم / 1 كجم</dd></div>
+                <div><dt>الحجم</dt><dd>٢٥٠ جم / ١ كجم</dd></div>
               </dl>
               <p class="micro note"></p>
               <div class="pager"><span>→ اليمن</span><span>كولومبيا ←</span></div>
@@ -770,7 +779,7 @@ html.preview body::after{opacity:.055}
               <p class="micro"><bdi dir="ltr">05 / 08</bdi> · وسط</p>
               <h2 class="slide-name">اليمن</h2>
               <p class="slide-sub">حراز</p>
-              <p class="slide-price"><span data-price="yemen" data-fmt="lat-unit">420 ج.م</span><small>250 جم</small></p>
+              <p class="slide-price"><span data-price="yemen" data-fmt="ar-unit">٤٢٠ ج.م</span><small>٢٥٠ جم</small></p>
               <p class="slide-desc">بن حرازي من اليمن، تحميص وسط. كاكاو وقرفة وجلد برتقال، جسم تقيل وحلاوة بتفضل في الآخر.</p>
               <ul class="slide-specs">
                 <li>مجفف على أسطح</li>
@@ -779,7 +788,7 @@ html.preview body::after{opacity:.055}
               </ul>
               <dl class="rows">
                 <div><dt>الأصل</dt><dd>حراز، اليمن</dd></div>
-                <div><dt>الحجم</dt><dd>250 جم / 1 كجم</dd></div>
+                <div><dt>الحجم</dt><dd>٢٥٠ جم / ١ كجم</dd></div>
               </dl>
               <p class="micro note"></p>
               <div class="pager"><span>→ بيتش ميكس</span><span>كينيا ←</span></div>
@@ -795,7 +804,7 @@ html.preview body::after{opacity:.055}
               <p class="micro"><bdi dir="ltr">07 / 08</bdi> · وسط غامق</p>
               <h2 class="slide-name">بيتش ميكس</h2>
               <p class="slide-sub">خلطة البيت</p>
-              <p class="slide-price"><span data-price="house" data-fmt="lat-unit">260 ج.م</span><small>250 جم</small></p>
+              <p class="slide-price"><span data-price="house" data-fmt="ar-unit">٢٦٠ ج.م</span><small>٢٥٠ جم</small></p>
               <p class="slide-desc">خلطة البيت: برازيل وكولومبيا، تحميص وسط غامق. شوكولاتة ومكسرات، مظبوطة للاسبريسو ومع الحليب.</p>
               <ul class="slide-specs">
                 <li>برازيل + كولومبيا</li>
@@ -804,7 +813,7 @@ html.preview body::after{opacity:.055}
               </ul>
               <dl class="rows">
                 <div><dt>الأصل</dt><dd>خلطة البيت</dd></div>
-                <div><dt>الحجم</dt><dd>250 جم / 1 كجم</dd></div>
+                <div><dt>الحجم</dt><dd>٢٥٠ جم / ١ كجم</dd></div>
               </dl>
               <p class="micro note"></p>
               <div class="pager"><span>→ إسبريسو</span><span>جواتيمالا ←</span></div>
@@ -865,7 +874,7 @@ html.preview body::after{opacity:.055}
       <label class="field">
         <span>عدد الأكياس شهرياً</span>
         <select name="bags">
-          <option>كيس واحد · 250 جم</option><option selected>كيسين · 500 جم</option><option>3 أكياس</option><option>4 أكياس</option>
+          <option>كيس واحد · ٢٥٠ جم</option><option selected>كيسين · ٥٠٠ جم</option><option>٣ أكياس</option><option>٤ أكياس</option>
         </select>
       </label>
       <button class="btn-solid" type="submit">ابعت الاشتراك</button>
@@ -876,21 +885,21 @@ html.preview body::after{opacity:.055}
   <section class="info">
     <div class="info-col">
       <h3>الفروع</h3>
-      <p>المحمصة — 9 شارع طلعت حرب<br>الدور الأول، وسط البلد<br>من 8 الصبح لـ 11 بالليل</p>
-      <p>المعمل — 22 شارع 9<br>المعادي، القاهرة<br>من 9 الصبح لـ 12 بالليل</p>
-      <p>الكشك — مول الشيخ زايد<br>الشيخ زايد، الجيزة<br>من 10 الصبح لـ 12 بالليل</p>
+      <p>المحمصة — ٩ شارع طلعت حرب<br>الدور الأول، وسط البلد<br>من ٨ الصبح لـ ١١ بالليل</p>
+      <p>المعمل — ٢٢ شارع ٩<br>المعادي، القاهرة<br>من ٩ الصبح لـ ١٢ بالليل</p>
+      <p>الكشك — مول الشيخ زايد<br>الشيخ زايد، الجيزة<br>من ١٠ الصبح لـ ١٢ بالليل</p>
     </div>
     <div class="info-col">
       <h3>التحميص</h3>
       <p>بنحمّص يوم الأحد والتلات<br>والتحميص الفاتح بيخلص بسرعة</p>
-      <p>الطلب بيوصل في 2–4 أيام<br>والتوصيل مجاني فوق <span data-price="delivery" data-fmt="lat">500</span> ج.م</p>
+      <p>الطلب بيوصل في ٢–٤ أيام<br>والتوصيل مجاني فوق <span data-price="delivery" data-fmt="lat">500</span> ج.م</p>
       <a class="link" href="https://maps.google.com/?q=Talaat+Harb+Street+Downtown+Cairo" target="_blank" rel="noopener">افتح على الخريطة</a>
     </div>
   </section>
 
   <footer class="foot">
     <span class="foot-credit">تصميم وتطوير · رمزو</span>
-    <span class="foot-year">بنّ · 2026</span>
+    <span class="foot-year">بنّ · ٢٠٢٦</span>
   </footer>
 </main>
 
