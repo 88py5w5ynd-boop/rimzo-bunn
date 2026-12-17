@@ -131,16 +131,7 @@
     show(intro, introOn);
     if (introOn) {
       intro.style.opacity = 1 - ease(seg(s, 4.1, 4.5));
-      var lb = ease(seg(s, 0.12, 0.6));
-      label.style.opacity = lb;
-      label.style.transform = 'translateY(' + (6 * (1 - lb)) + 'px)';
-
-      var tb = seg(s, 0.2, 0.4) - seg(s, 0.82, 0.98);
-      typing.style.opacity = clamp(tb, 0, 1);
-
-      var bb = ease(seg(s, 0.85, 1.5));
-      bubble.style.opacity = bb;
-      bubble.style.transform = 'translateY(' + (16 * (1 - bb)) + 'px) scale(' + (0.98 + 0.02 * bb) + ')';
+      /* سطر العميل والفقاعة ظاهرين من الأول — مش مربوطين بالسكرول */
 
       var hint = ease(seg(s, 1.9, 2.5)) * (1 - ease(seg(s, 3.6, 4.0)));
       introHint.style.opacity = hint;
