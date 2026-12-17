@@ -1,0 +1,61 @@
+{
+  "site": "bunn",
+  "currency": "ج.م",
+  "items": [
+    {
+      "id": "ethiopia",
+      "name": "إثيوبيا",
+      "section": "الأنواع",
+      "price": 340
+    },
+    {
+      "id": "colombia",
+      "name": "كولومبيا",
+      "section": "الأنواع",
+      "price": 300
+    },
+    {
+      "id": "brazil",
+      "name": "البرازيل",
+      "section": "الأنواع",
+      "price": 280
+    },
+    {
+      "id": "kenya",
+      "name": "كينيا",
+      "section": "الأنواع",
+      "price": 360
+    },
+    {
+      "id": "yemen",
+      "name": "اليمن",
+      "section": "الأنواع",
+      "price": 420
+    },
+    {
+      "id": "guatemala",
+      "name": "جواتيمالا",
+      "section": "الأنواع",
+      "price": 320
+    },
+    {
+      "id": "house",
+      "name": "بيتش ميكس",
+      "section": "الأنواع",
+      "price": 260
+    },
+    {
+      "id": "espresso",
+      "name": "إسبريسو",
+      "section": "الأنواع",
+      "price": 250
+    },
+    {
+      "id": "delivery",
+      "name": "حد التوصيل المجاني",
+      "section": "الشحن",
+      "price": 500
+    }
+  ],
+  "updated": "2026-12-17"
+}
