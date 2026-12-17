@@ -240,7 +240,7 @@ button{font:inherit;color:inherit}
 
 /* ---------- النافبار ---------- */
 .nav{
-  position:absolute;
+  position:fixed;
   top:0;left:0;right:0;
   height:var(--nav-h);
   padding:0 var(--pad);
@@ -248,9 +248,9 @@ button{font:inherit;color:inherit}
   grid-template-columns:auto 1fr auto auto;
   align-items:center;
   gap:12px;
-  z-index:6;
+  z-index:95;
   background:linear-gradient(to bottom,rgba(10,10,11,.92),rgba(10,10,11,0));
-  opacity:0;
+  opacity:1;
 }
 .nav-brand{
   font-family:'Almarai',sans-serif;
@@ -747,81 +747,48 @@ html.preview .film{height:100vh;height:100svh}
 html.preview .stage{position:fixed;top:0;left:0;right:0;height:100vh;height:100svh}
 html.preview body::after{opacity:.055}
 
-</style>
 
-<style>
-/* ============================================================
-   نسخة العميل + حركة خفيفة
-   كل حاجة في تدفق عادي وظاهرة، والحركة بس على ظهور العناصر
-   ============================================================ */
-html{scroll-behavior:smooth}
-body{overflow-x:hidden}
-@supports (overflow:clip){body{overflow-x:clip}}
-body::after{mix-blend-mode:normal;opacity:.05}
-
-.film{height:auto !important}
-.stage{position:static !important;height:auto !important;overflow:visible !important;isolation:auto}
-
-/* المقدمة و"تنفيذنا" بقوا شرايط قصيرة بدل شاشات سودة */
-.intro,.reveal{position:relative !important;inset:auto !important;min-height:0 !important;opacity:1 !important}
-.intro{padding:34px var(--pad) 30px}
-.intro-inner{transform:none !important;gap:16px !important}
-.intro-label,.bubble{opacity:1 !important;transform:none !important}
-.typing,.intro-hint,.stepin{display:none !important}
-.reveal{padding:18px var(--pad)}
-.reveal-text{opacity:1 !important;transform:none !important}
-
-/* الموقع نفسه في التدفق */
-.site{position:relative !important;inset:auto !important;transform:none !important;
-  border-radius:0;box-shadow:none;overflow:visible}
-.nav{position:sticky !important;top:0;opacity:1 !important;
-  background:linear-gradient(to bottom,rgba(10,10,11,.97),rgba(10,10,11,.8))}
-
-.hero{position:relative !important;inset:auto !important;opacity:1 !important;transform:none !important;
-  min-height:0;justify-content:flex-start;padding:22px var(--pad) 34px}
-.hero-micro,.wordmark,.vitrine,.hero-foot{opacity:1 !important;transform:none !important}
-.hero-foot{position:static !important;margin-top:26px;display:flex;justify-content:space-between;gap:12px}
-.vitrine img{animation:heroDrift 26s ease-in-out infinite alternate}
-@keyframes heroDrift{from{transform:scale(1)}to{transform:scale(1.05)}}
-
-/* الرَّف: شريط بيتسحب بالإصبع وكل الأنواع ظاهرة */
-.rail{position:relative !important;inset:auto !important;opacity:1 !important;transform:none !important;
-  padding:30px 0 0;overflow:visible}
-.rail-track{position:relative !important;top:auto !important;height:auto !important;width:auto !important;max-width:100vw !important;
-  overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
-  scrollbar-width:none;padding:0 var(--pad)}
-.rail-track::-webkit-scrollbar{display:none}
-.rail-item{height:auto !important;aspect-ratio:3/4;width:74vw;scroll-snap-align:center;
-  opacity:1 !important;transform:none !important}
-@media (min-width:760px){.rail-item{width:27vw}}
-.rail-meta{position:static !important;margin:20px var(--pad) 0}
-.index-strip{position:static !important;margin:20px 0 0;border-top:1px solid var(--line-soft)}
-
-/* تفاصيل الأنواع: التلاتة تحت بعض، كلهم ظاهرين */
-.detail{position:relative !important;inset:auto !important;opacity:1 !important;transform:none !important;overflow:visible}
-.detail-slides{position:static !important}
-.slide{position:relative !important;inset:auto !important;opacity:1 !important;transform:none !important;
-  pointer-events:auto !important;min-height:0}
-.slide + .slide{border-top:1px solid var(--line-soft)}
-.slide-photo{height:42svh}
-.back,.pager{display:none !important}
-
-/* الإغلاق */
-.close{position:relative !important;inset:auto !important;opacity:1 !important;min-height:74svh}
-.close-title,.close-micro{opacity:1 !important;transform:none !important}
-
-/* الحركة الخفيفة نفسها — بتتفعّل بس لما الجافاسكريبت يشتغل */
-html.js .rv{opacity:0 !important;transform:translateY(18px) !important;
-  transition:opacity .65s cubic-bezier(.22,.61,.36,1),transform .65s cubic-bezier(.22,.61,.36,1)}
-html.js .rv.in{opacity:1 !important;transform:none !important}
-
+/* ---------- طلب سريع: خطوة واحدة من غير تنقّل ---------- */
+.order{position:fixed;inset:0;z-index:120;display:flex;align-items:flex-end;justify-content:center}
+.order[hidden]{display:none}
+.order__back{position:absolute;inset:0;background:rgba(0,0,0,.62);opacity:0;transition:opacity .22s ease}
+.order__box{position:relative;width:100%;max-width:520px;margin:0 auto;background:var(--panel);
+  border-top:1px solid var(--line);padding:20px var(--pad) calc(18px + env(safe-area-inset-bottom,0px));
+  display:flex;flex-direction:column;gap:10px;transform:translateY(20px);opacity:0;
+  transition:transform .24s cubic-bezier(.22,.61,.36,1),opacity .24s ease}
+.order.in .order__back{opacity:1}
+.order.in .order__box{transform:none;opacity:1}
+.order__name{margin:0;font-family:'Almarai',sans-serif;font-size:26px;line-height:1.2;color:#fff}
+.order__meta{margin:0;font-size:12px;color:var(--dim)}
+.order__meta b{color:var(--paper);font-weight:500}
+.order__f{display:flex;flex-direction:column;gap:4px}
+.order__f > span{font-size:10px;color:#6E6A64}
+.order__f input{appearance:none;width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);
+  color:var(--paper);font-family:inherit;font-size:15px;padding:8px 0;border-radius:0}
+.order__f input:focus{outline:none;border-bottom-color:var(--paper)}
+.order__go{margin-top:6px;padding:14px;background:var(--paper);color:var(--ink);border:0;
+  font-family:inherit;font-size:13px;font-weight:500;cursor:pointer}
+.order__note{margin:0;font-size:10px;color:#5A5651;text-align:center}
+.order__note.ok{color:var(--brass)}
+.order__x{position:absolute;top:8px;inset-inline-end:10px;background:none;border:0;color:var(--dim);
+  font-size:22px;line-height:1;padding:8px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){
-  html.js .rv{opacity:1 !important;transform:none !important;transition:none !important}
-  .vitrine img{animation:none}
+  .order__back,.order__box{transition:none}
+  .order__box{transform:none}
 }
 </style>
 </head>
 <body>
+
+<header class="nav" id="nav">
+        <span class="nav-brand">بنّ</span>
+        <nav class="nav-links">
+          <a href="#rail" class="on" id="navRail">الأنواع</a>
+          <a href="#rail" id="navIndex">التحميص</a>
+        </nav>
+        <span class="nav-col">الأنواع 01</span>
+        <a class="nav-cta" href="#booking">اشترك</a>
+      </header>
 
 <!-- ===================== FILM (scroll = timeline, 0–26s) ===================== -->
 <div id="film" class="film">
@@ -850,15 +817,6 @@ html.js .rv.in{opacity:1 !important;transform:none !important}
     <!-- ---------- 5.6–26s : الموقع ---------- -->
     <div class="layer site" id="site">
 
-      <header class="nav" id="nav">
-        <span class="nav-brand">بنّ</span>
-        <nav class="nav-links">
-          <a href="#rail" class="on" id="navRail">الأنواع</a>
-          <a href="#rail" id="navIndex">التحميص</a>
-        </nav>
-        <span class="nav-col">الأنواع 01</span>
-        <a class="nav-cta" href="#booking">اشترك</a>
-      </header>
 
       <!-- 5.6–7.6s : الغلاف -->
       <section class="hero" id="hero">
@@ -1086,6 +1044,26 @@ html.js .rv.in{opacity:1 !important;transform:none !important}
     .slide{position:static!important;opacity:1!important;transform:none!important;display:flex!important;flex-direction:column}
   </style>
 </noscript>
+
+
+<!-- ===================== طلب سريع (خطوة واحدة) ===================== -->
+<div class="order" id="order" hidden>
+  <div class="order__back" data-close></div>
+  <form class="order__box" id="orderForm" novalidate>
+    <button class="order__x" type="button" data-close aria-label="اقفل">&times;</button>
+    <p class="micro">طلب سريع</p>
+    <h2 class="order__name" id="orderName">إثيوبيا</h2>
+    <p class="order__meta" id="orderMeta"></p>
+    <label class="order__f"><span>الاسم</span>
+      <input name="name" autocomplete="name" placeholder="اسمك" required></label>
+    <label class="order__f"><span>الموبايل</span>
+      <input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required></label>
+    <label class="order__f"><span>العنوان</span>
+      <input name="addr" autocomplete="street-address" placeholder="المعادي، شارع ٩، رقم العمارة"></label>
+    <button class="order__go" type="submit">ابعت الطلب</button>
+    <p class="order__note" id="orderNote">نموذج تجريبي — مفيش طلب حقيقي ومفيش بيانات بتتبعت لحد.</p>
+  </form>
+</div>
 
 <script src="app.js" defer></script>
 <script src="prices.js" defer></script>
