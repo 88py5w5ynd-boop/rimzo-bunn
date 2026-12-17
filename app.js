@@ -43,6 +43,7 @@
   var railItems = Array.prototype.slice.call(document.querySelectorAll('.rail-item'));
 
   /* ---------- بيانات الأنواع ---------- */
+  var WA_NUMBER = '201000000000';
   var MENU = [
     { n: 'إثيوبيا',   c: 'يرقاتشيف',  s: 'فاتح',       p: '340 ج.م' },
     { n: 'كولومبيا',  c: 'هويلا',     s: 'وسط',        p: '300 ج.م' },
@@ -290,14 +291,25 @@
     }
   }
 
-  /* ---------- النموذج ---------- */
+  /* ---------- الاشتراك ---------- */
   var form = document.getElementById('bookForm');
   var note = document.getElementById('formNote');
   if (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      note.textContent = 'اتسجّل. ده نموذج تجريبي — مفيش بيانات بتتبعت لحد.';
+      var nm = form.name.value.trim();
+      var ph = form.phone.value.trim();
+      note.classList.remove('ok');
+      if (nm.length < 2) { note.textContent = 'اكتب اسمك الأول.'; return; }
+      if (!/^[0-9+\s()-]{8,}$/.test(ph)) { note.textContent = 'الرقم ناقص — اكتبه كامل.'; return; }
+      var lines = ['اشتراك بنّ', 'الاسم: ' + nm, 'الموبايل: ' + ph,
+        'الطحنة: ' + form.grind.value, 'التحميص: ' + form.roast.value, 'الكمية: ' + form.bags.value];
+      var url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(lines.join('\n'));
+      note.textContent = 'بنفتح واتساب بالاشتراك…';
       note.classList.add('ok');
+      var win = window.open(url, '_blank');
+      if (!win) window.location.href = url;
+      form.reset();
     });
   }
 
@@ -341,10 +353,18 @@
       var phone = orderForm.phone.value.trim();
       if (name.length < 2) { orderNote.className = 'order__note'; orderNote.textContent = 'اكتب اسمك الأول.'; return; }
       if (!/^[0-9+\s()-]{8,}$/.test(phone)) { orderNote.className = 'order__note'; orderNote.textContent = 'الرقم ناقص — اكتبه كامل.'; return; }
+      var it = MENU[lastIndex < 0 ? 0 : lastIndex];
+      var lines = ['طلب من موقع بنّ', 'المنتج: ' + it.n + ' — ' + it.c + ' (' + it.s + ')', 'السعر: ' + it.p,
+        'الاسم: ' + name, 'الموبايل: ' + phone];
+      var addr = orderForm.addr ? orderForm.addr.value.trim() : '';
+      if (addr) lines.push('العنوان: ' + addr);
+      var url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(lines.join('\n'));
       orderNote.className = 'order__note ok';
-      orderNote.textContent = 'وصلنا يا ' + name + '. ده نموذج تجريبي — مفيش طلب حقيقي.';
+      orderNote.textContent = 'بنفتح واتساب بالطلب…';
+      var win = window.open(url, '_blank');
+      if (!win) window.location.href = url;
       orderForm.reset();
-      setTimeout(closeOrder, 1700);
+      setTimeout(closeOrder, 1600);
     });
   }
 })();
