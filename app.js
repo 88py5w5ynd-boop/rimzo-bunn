@@ -16,6 +16,7 @@
   var wordmark  = document.querySelector('.wordmark');
   var vitrine   = document.querySelector('.vitrine');
   var stepin    = document.querySelector('.stepin');
+  var stepinBar = stepin ? stepin.querySelector('i') : null;
   var heroFoot  = document.querySelector('.hero-foot');
   var rail   = document.getElementById('rail');
   var track  = document.getElementById('railTrack');
@@ -34,6 +35,26 @@
   var navRail  = document.getElementById('navRail');
   var navIndex = document.getElementById('navIndex');
   var railItems = Array.prototype.slice.call(document.querySelectorAll('.rail-item'));
+
+  /* ---------- الصور اللي تحت الشاشة الأولى ----------
+     مش بنحمّلها مع أول رسم: الغلاف بس هو اللي بيستاهل النت في البداية.
+     الرف بيتحمّل بعد load، والتفاصيل والإغلاق لما السكرول يوصلهم. */
+  var deferredImgs = Array.prototype.slice.call(document.querySelectorAll('img[data-src]'));
+  var groupDone = {};
+  function loadGroup(name) {
+    if (groupDone[name]) return;
+    groupDone[name] = 1;
+    for (var i = 0; i < deferredImgs.length; i++) {
+      var im = deferredImgs[i];
+      if (im.getAttribute('data-group') !== name || im.getAttribute('data-loaded')) continue;
+      im.setAttribute('data-loaded', '1');
+      var ss = im.getAttribute('data-srcset');
+      if (ss) im.srcset = ss;
+      im.src = im.getAttribute('data-src');
+      im.removeAttribute('data-src');
+      im.removeAttribute('data-srcset');
+    }
+  }
 
   /* ---------- بيانات الأنواع ---------- */
   var WA_NUMBER = '201000000000';
@@ -86,8 +107,9 @@
   var isMobile = window.matchMedia('(max-width: 759px)').matches;
 
   /* ---------- قياسات ---------- */
-  var railW = 0, itemW = 0, stepW = 0;
+  var railW = 0, itemW = 0, stepW = 0, filmH = 0;
   function measure() {
+    filmH = film.offsetHeight;
     if (!railItems.length) return;
     railW = rail.clientWidth;
     itemW = railItems[0].offsetWidth;
@@ -111,7 +133,7 @@
   var target = 0, lastIndex = -1, lastActive = '';
 
   function readScroll() {
-    var total = film.offsetHeight - window.innerHeight;
+    var total = filmH - window.innerHeight;
     if (total <= 0) { target = 0; return; }
     target = clamp((window.scrollY - film.offsetTop) / total, 0, 1);
   }
@@ -152,11 +174,15 @@
 
       var st1 = ease(seg(s, 6.15, 6.95));
       stepin.style.opacity = st1;
-      stepin.querySelector('i').style.height = (10 + 40 * st1) + 'px';
+      if (stepinBar) stepinBar.style.height = (10 + 40 * st1) + 'px';
       heroFoot.style.opacity = ease(seg(s, 6.0, 6.6));
     }
 
     /* ===== 7.6–12.0 : الرَّف ===== */
+    if (s > 7.2) loadGroup('rail');
+    if (s > 11.85) loadGroup('detail');
+    if (s > 20.4) loadGroup('close');
+
     var railOn = s > 7.5 && s < 12.1;
     show(rail, railOn);
     if (railOn) {
@@ -249,8 +275,16 @@
     render(target);
   }
 
+  function warm() {
+    if (document.documentElement.classList.contains('reduced')) {
+      loadGroup('rail'); loadGroup('detail'); loadGroup('close');
+      return;
+    }
+    loadGroup('rail');
+  }
   if (reduce) {
     document.documentElement.classList.add('reduced');
+    loadGroup('rail'); loadGroup('detail'); loadGroup('close');
   } else {
     var qp = new URLSearchParams(location.search).get('p');
     if (qp !== null && !isNaN(parseFloat(qp))) {
@@ -258,10 +292,26 @@
       document.documentElement.classList.add('preview');
       render(clamp(parseFloat(qp), 0, 1));
     } else {
-      window.addEventListener('scroll', update, { passive: true });
-      window.addEventListener('resize', update);
+      var ticking = false;
+      function onScroll() {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(function () { ticking = false; update(); });
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
       update();
+      if (document.readyState === 'complete') setTimeout(warm, 0);
+      else window.addEventListener('load', function () { setTimeout(warm, 0); }, { once: true });
     }
+  }
+
+  /* ---------- النافبار يختفي لمّا نوصل للحجز ---------- */
+  var booking = document.getElementById('booking');
+  if (booking && window.IntersectionObserver) {
+    new IntersectionObserver(function (entries) {
+      document.body.classList.toggle('at-tail', entries[0].isIntersecting);
+    }, { threshold: 0.02 }).observe(booking);
   }
 
   /* ---------- الاشتراك ---------- */
