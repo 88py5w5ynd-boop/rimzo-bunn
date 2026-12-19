@@ -69,6 +69,16 @@
     { n: 'إسبريسو',   c: 'خلطة الحانوت', s: 'غامق',    p: '250 ج.م' }
   ];
 
+  /* لوحة الإدارة: الأسماء والأسعار بتيجي من السحابة لو موجودة */
+  (function () {
+    var c = window.__CLOUD_MENU;
+    if (!c || !c.length) return;
+    for (var i = 0; i < MENU.length && i < c.length; i++) {
+      if (c[i].n) MENU[i].n = c[i].n;
+      if (c[i].p) MENU[i].p = c[i].p;
+    }
+  })();
+
 
   /* الأسعار بتيجي من menu.json — أي تغيير فيها بيظهر هنا على طول */
   window.__setMenuPrices = function (map) {
