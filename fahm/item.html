@@ -55,23 +55,13 @@
     <span id="itemCrumb">الصنف</span>
   </nav>
 
-  <div class="item-grid">
-
-    <div class="item-stage">
-      <div class="item-plate" id="itemPlate">
-        <img id="itemImg" src="img/hero-double.jpg" alt="" width="720" height="720">
-        <div class="chip-ring" id="chipRing" aria-hidden="true"></div>
-      </div>
-    </div>
+  <section class="item-hero">
 
     <div class="item-copy">
-      <p class="item-en" id="itemEn">DOUBLE</p>
+      <p class="item-eyebrow" id="itemEyebrow">برجر ولحم</p>
       <h1 id="itemName">فَحْم دبل</h1>
+      <p class="item-en" id="itemEn">DOUBLE</p>
       <p class="item-desc" id="itemDesc"></p>
-
-      <div class="item-facts" id="itemFacts"></div>
-
-      <ul class="item-ingredients" id="itemIngredients"></ul>
 
       <div class="item-buy">
         <span class="price price-lg" id="itemPrice">145 <i>ج.م</i></span>
@@ -80,9 +70,38 @@
       </div>
 
       <p class="item-note">السعر شامل الضريبة. لو عندك حساسية من أي مكوّن، قول لنا قبل الطلب.</p>
+
+      <div class="item-nav">
+        <a class="item-nav-btn" id="itemPrev" href="index.html#menu"><span>اللي قبله</span><strong>—</strong></a>
+        <a class="item-nav-btn is-next" id="itemNext" href="index.html#menu"><span>اللي بعده</span><strong>—</strong></a>
+      </div>
     </div>
 
-  </div>
+    <div class="item-stage">
+      <span class="item-ghost" id="itemGhost" aria-hidden="true">DOUBLE</span>
+      <div class="item-tray" id="itemPlate">
+        <div class="item-tray-inner">
+          <img id="itemImg" src="img/hero-double.jpg" alt="" width="720" height="720">
+        </div>
+        <span class="item-badge-chip" id="itemBadge" hidden></span>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="item-details">
+
+    <div class="item-block">
+      <h2>المكوّنات</h2>
+      <ul class="item-ingredients" id="itemIngredients"></ul>
+    </div>
+
+    <div class="item-block">
+      <h2>تفاصيل الصنف</h2>
+      <dl class="item-specs" id="itemSpecs"></dl>
+    </div>
+
+  </section>
 
   <section class="related">
     <h2>كمان من نفس القسم</h2>
