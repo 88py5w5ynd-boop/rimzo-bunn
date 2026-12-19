@@ -360,8 +360,8 @@ p{margin:0}
 
   // سطر الشحن
   var sh=m.shipping||{}, sl=document.getElementById('shipLine');
-  if(sl){var parts=[]; if(sh.cost!==undefined&&sh.cost!==''&&sh.cost!==null)parts.push('التوصيل '+sh.cost+' ج.م');
-    if(sh.freeOver)parts.push('مجاني فوق '+sh.freeOver+' ج.م'); if(sh.note)parts.push(sh.note); sl.textContent=parts.join(' · ');}
+  if(sl){var parts=[]; if(sh.cost!==undefined&&sh.cost!==''&&sh.cost!==null)parts.push('التوصيل '+arN(sh.cost)+' ج.م');
+    if(sh.freeOver)parts.push('مجاني فوق '+arN(sh.freeOver)+' ج.م'); if(sh.note)parts.push(sh.note); sl.textContent=parts.join(' · ');}
 
   // أضف للطلب
   var cards=document.getElementById('cards');
