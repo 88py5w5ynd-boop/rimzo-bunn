@@ -4,30 +4,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>فَحْم — برجر على الفحم | القاهرة</title>
-<meta name="description" content="فَحْم — برجر ومشويات على الفحم. لحمة بلدي طازة، عيش بريوش بيتخبز يوميًا، وصوصات بإيدينا. منيو كامل وأسعار.">
+<meta name="description" content="فَحْم — برجر ومشويات على الفحم. لحمة بلدي طازة، عيش بريوش بيتخبز يوميًا، وصوصات بإيدينا. منيو كامل وسلة طلبات.">
 <meta name="theme-color" content="#23392C">
-
-<!-- الخطوط: ملف مولّد فيه خط El Messiri مضمّن (بيشتغل من غير إنترنت) -->
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- ==========================================================
-     فلاتر الأصناف — بالـ CSS بس من غير جافاسكريبت
-     الراديو مخفي، واللابلز اللي في .cats هي الأزرار
-     ========================================================== -->
-<input class="filter-radio" type="radio" name="cat" id="cat-all" checked>
-<input class="filter-radio" type="radio" name="cat" id="cat-beef">
-<input class="filter-radio" type="radio" name="cat" id="cat-chicken">
-<input class="filter-radio" type="radio" name="cat" id="cat-sides">
-<input class="filter-radio" type="radio" name="cat" id="cat-sauces">
-<input class="filter-radio" type="radio" name="cat" id="cat-drinks">
+<!-- ===================== إنترو (زي أول الفيديو) ===================== -->
+<div class="intro" id="intro" aria-hidden="true">
+  <span class="intro-half top"></span>
+  <span class="intro-half bottom"></span>
+  <p class="intro-word">فَحْم</p>
+</div>
 
-<!-- ======================= الهيدر ======================= -->
+<!-- ===================== الهيدر ===================== -->
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="brand" href="#top">
+    <a class="brand" href="index.html">
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
           <path d="M12 3c2.5 3 1 5 .5 6.5C11.5 12 12 14 13 15"/>
@@ -41,18 +35,27 @@
 
     <nav class="nav" aria-label="روابط الموقع">
       <a href="#menu">القائمة</a>
-      <a href="#signature">الأصناف</a>
+      <a href="#showcase">الأصناف</a>
       <a href="#story">حكايتنا</a>
       <a href="#branches">فروعنا</a>
     </nav>
 
-    <a class="btn btn-ghost topbar-cta" href="#menu">اطلب الآن</a>
+    <div class="topbar-actions">
+      <a class="btn btn-ghost topbar-cta" href="#menu">اطلب الآن</a>
+      <button class="cart-btn" type="button" data-open-cart aria-label="سلة الطلبات">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+          <path d="M6 7h12l-1.2 12.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7Z"/>
+          <path d="M9 7a3 3 0 0 1 6 0"/>
+        </svg>
+        <span class="cart-count" aria-hidden="true">٠</span>
+      </button>
+    </div>
   </div>
 </header>
 
 <main id="top">
 
-  <!-- ======================= الهيرو ======================= -->
+  <!-- ===================== الهيرو ===================== -->
   <section class="hero">
     <span class="ghost-text" aria-hidden="true">FAHM</span>
 
@@ -72,7 +75,7 @@
 
         <div class="hero-actions">
           <a class="btn btn-solid" href="#menu">شوف المنيو</a>
-          <a class="btn btn-outline" href="#branches">فروعنا</a>
+          <button class="btn btn-outline" type="button" data-open-cart>السلة</button>
         </div>
 
         <ul class="hero-stats">
@@ -89,12 +92,10 @@
       </div>
     </div>
 
-    <a class="scroll-cue" href="#menu" aria-label="انزل للمنيو">
-      <span></span>
-    </a>
+    <a class="scroll-cue" href="#showcase" aria-label="انزل للأصناف"><span></span></a>
   </section>
 
-  <!-- ======================= شريط متحرك ======================= -->
+  <!-- ===================== شريط متحرك ===================== -->
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track">
       <span>فحم بلدي</span><span>•</span><span>لحمة طازة كل يوم</span><span>•</span>
@@ -104,312 +105,35 @@
     </div>
   </div>
 
-  <!-- ======================= المنيو ======================= -->
+  <!-- ===================== استعراض الأصناف 3D ===================== -->
+  <section class="showcase" id="showcase">
+    <div class="showcase-intro">
+      <p class="eyebrow">جولة في الأصناف</p>
+      <h2 class="section-title">كل صنف ليه مشهد</h2>
+      <p class="section-sub">انزل بالصفحة، الصور بتلف معاك والكلام الكبير في الخلفية بيتغيّر مع كل صنف.</p>
+    </div>
+    <div id="showcaseList"></div>
+  </section>
+
+  <!-- ===================== المنيو ===================== -->
   <section class="menu-wrap" id="menu">
     <div class="section-head">
       <p class="eyebrow">القائمة</p>
       <h2 class="section-title">اختار اللي يظبط مزاجك</h2>
-      <p class="section-sub">كل الأسعار بالجنيه المصري وشاملة الضريبة.</p>
+      <p class="section-sub">كل الأسعار بالجنيه المصري وشاملة الضريبة. دوس على أي صنف تشوف تفاصيله.</p>
     </div>
 
-    <!-- شريط الأصناف -->
-    <nav class="cats" aria-label="أصناف المنيو">
-      <label for="cat-all">
-        <span class="cat-ring"><span class="cat-all">الكل</span></span>
-        <span class="cat-name">الكل</span>
-      </label>
+    <nav class="cats" id="cats" aria-label="أصناف المنيو"></nav>
 
-      <label for="cat-beef">
-        <span class="cat-ring"><img src="img/burger-black.jpg" alt="" width="200" height="200"></span>
-        <span class="cat-name">برجر ولحم</span>
-      </label>
-
-      <label for="cat-chicken">
-        <span class="cat-ring"><img src="img/burger-white.jpg" alt="" width="200" height="200"></span>
-        <span class="cat-name">فراخ</span>
-      </label>
-
-      <label for="cat-sides">
-        <span class="cat-ring"><img src="img/fries-basket.jpg" alt="" width="200" height="200"></span>
-        <span class="cat-name">أطباق جانبية</span>
-      </label>
-
-      <label for="cat-sauces">
-        <span class="cat-ring"><img src="img/sauce-bowls.jpg" alt="" width="200" height="200"></span>
-        <span class="cat-name">صوصات</span>
-      </label>
-
-      <label for="cat-drinks">
-        <span class="cat-ring"><img src="img/cola-glass.jpg" alt="" width="200" height="200"></span>
-        <span class="cat-name">مشروبات</span>
-      </label>
-    </nav>
-
-    <div class="menu">
-
-      <!-- ---------- برجر ولحم ---------- -->
-      <section class="menu-group" id="beef" aria-labelledby="beef-h">
-        <header class="group-head">
-          <span class="group-num" aria-hidden="true">01</span>
-          <h3 id="beef-h">برجر ولحم</h3>
-          <p>لحم بلدي مفروم يوميًا، بيتشوى على الفحم عند الطلب.</p>
-        </header>
-
-        <div class="cards">
-
-          <article class="card">
-            <div class="card-media"><img src="img/burger-black.jpg" alt="ساندوتش فحم دبل" width="400" height="400" loading="lazy"></div>
-            <div class="card-body">
-              <h4>فَحْم دبل</h4>
-              <p>شريحتين لحم بلدي ١٣٠ جم، جبن شيدر، بصل مكرمل، مخلل، صوص فحم.</p>
-              <div class="card-meta">
-                <span class="kcal">٨٤٠ سعرة حرارية</span>
-                <span class="price">145 <i>ج.م</i></span>
-              </div>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-media"><img src="img/burger-bacon.jpg" alt="ساندوتش سموكي فحم" width="400" height="400" loading="lazy"></div>
-            <div class="card-body">
-              <h4>سموكي فَحْم</h4>
-              <p>لحم مدخّن، جبن مونتيري جاك، صوص سموكي، خس أمريكي، طماطم مشوية.</p>
-              <div class="card-meta">
-                <span class="kcal">٧٢٩ سعرة حرارية</span>
-                <span class="price">155 <i>ج.م</i></span>
-              </div>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-media"><img src="img/burger-sesame.jpg" alt="ساندوتش فحم كلاسيك" width="400" height="400" loading="lazy"></div>
-            <div class="card-body">
-              <h4>فَحْم كلاسيك</h4>
-              <p>شريحة لحم ١٠٠ جم، خس، طماطم، بصل، مخلل، صوص فحم الخاص.</p>
-              <div class="card-meta">
-                <span class="kcal">٥٦٤ سعرة حرارية</span>
-                <span class="price">115 <i>ج.م</i></span>
-              </div>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-media"><img src="img/burger-board.jpg" alt="ساندوتش فحم حار" width="400" height="400" loading="lazy"></div>
-            <div class="card-body">
-              <h4>فَحْم حار</h4>
-              <p>لحم ١٣٠ جم، جبن بيبر جاك، هالبينو، صوص حار بالعسل.</p>
-              <div class="card-meta">
-                <span class="kcal">٦٩٠ سعرة حرارية</span>
-                <span class="price">135 <i>ج.م</i></span>
-              </div>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-media"><img src="img/burger-smoke.jpg" alt="ساندوتش فحم بلاك" width="400" height="400" loading="lazy"></div>
-            <div class="card-body">
-              <h4>فَحْم بلاك</h4>
-              <p>لحم ٢٠٠ جم على الفحم، شيدر مدخّن، بصل مقرمش، صوص فحم.</p>
-              <div class="card-meta">
-                <span class="kcal">٩٥٠ سعرة حرارية</span>
-                <span class="price">165 <i>ج.م</i></span>
-              </div>
-            </div>
-          </article>
-
-        </div>
-      </section>
-
-      <!-- ---------- فراخ ---------- -->
-      <section class="menu-group" id="chicken" aria-labelledby="chicken-h">
-        <header class="group-head">
-          <span class="group-num" aria-hidden="true">02</span>
-          <h3 id="chicken-h">فراخ</h3>
-          <p>دجاج بيتتبّل من الليل، ويتشوى على الفحم أو يتقلى كرسبي.</p>
-        </header>
-
-        <div class="cards">
-
-          <article class="card">
-            <div class="card-media"><img src="img/burger-white.jpg" alt="ساندوتش كرسبي فحم" width="400" height="400" loading="lazy"></div>
-            <div class="card-body">
-              <h4>كرسبي فَحْم</h4>
-              <p>دجاج كرسبي، كول سلو، صوص عسلي حار، مخلل.</p>
-              <div class="card-meta">
-                <span class="kcal">٦٩٣ سعرة حرارية</span>
-                <span class="price">125 <i>ج.م</i></span>
-              </div>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-media"><img src="img/burger-hand.jpg" alt="ساندوتش جريلد تشيكن" width="400" height="400" loading="lazy"></div>
-            <div class="card-body">
-              <h4>جريلد تشيكن</h4>
-              <p>صدر دجاج مشوي على الفحم، شيدر، خس أمريكي، صوص ماسترد.</p>
-              <div class="card-meta">
-                <span class="kcal">٦١٠ سعرة حرارية</span>
-                <span class="price">130 <i>ج.م</i></span>
-              </div>
-            </div>
-          </article>
-
-        </div>
-      </section>
-
-      <!-- ---------- أطباق جانبية ---------- -->
-      <section class="menu-group" id="sides" aria-labelledby="sides-h">
-        <header class="group-head">
-          <span class="group-num" aria-hidden="true">03</span>
-          <h3 id="sides-h">أطباق جانبية</h3>
-          <p>حاجات صغيرة بتكمّل الساندوتش من غير ما تسرق منه.</p>
-        </header>
-
-        <div class="cards">
-
-          <article class="card">
-            <div class="card-media"><img src="img/fries-basket.jpg" alt="بطاطس مقلية" width="400" height="400" loading="lazy"></div>
-            <div class="card-body">
-              <h4>بطاطس فَحْم</h4>
-              <p>بطاطس مقرمشة بالملح والروزماري، مقليّة مرتين.</p>
-              <div class="card-meta">
-                <span class="kcal">٣٤٤ سعرة حرارية</span>
-                <span class="price">45 <i>ج.م</i></span>
-              </div>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-media"><img src="img/fries-cups.jpg" alt="فرايز لودد" width="400" height="400" loading="lazy"></div>
-            <div class="card-body">
-              <h4>فرايز لودد</h4>
-              <p>بطاطس، لحم مفروم، جبن شيدر سايح، صوص فحم، بصل أخضر.</p>
-              <div class="card-meta">
-                <span class="kcal">١٢٨٨ سعرة حرارية</span>
-                <span class="price">85 <i>ج.م</i></span>
-              </div>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-media"><img src="img/wings-tray.jpg" alt="أجنحة دجاج مشوية" width="400" height="400" loading="lazy"></div>
-            <div class="card-body">
-              <h4>وينجز سموكي — ٦ قطع</h4>
-              <p>أجنحة مشوية، صوص سموكي، رانش شيبوتلي جنبه.</p>
-              <div class="card-meta">
-                <span class="kcal">٨٩٠ سعرة حرارية</span>
-                <span class="price">95 <i>ج.م</i></span>
-              </div>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-media"><img src="img/fries-dip.jpg" alt="بطاطس مع صوص" width="400" height="400" loading="lazy"></div>
-            <div class="card-body">
-              <h4>بطاطس بالصوص</h4>
-              <p>بطاطس مقلية مع أي صوص من اختيارك.</p>
-              <div class="card-meta">
-                <span class="kcal">٤١٠ سعرة حرارية</span>
-                <span class="price">55 <i>ج.م</i></span>
-              </div>
-            </div>
-          </article>
-
-        </div>
-      </section>
-
-      <!-- ---------- صوصات ---------- -->
-      <section class="menu-group" id="sauces" aria-labelledby="sauces-h">
-        <header class="group-head">
-          <span class="group-num" aria-hidden="true">04</span>
-          <h3 id="sauces-h">صوصات</h3>
-          <p>بتتعمل في المطبخ كل يوم، وبتتقدم في برطمان صغير.</p>
-        </header>
-
-        <div class="sauce-row">
-
-          <article class="sauce-card">
-            <span class="sauce-dot" style="--dot:#C7A296" aria-hidden="true"></span>
-            <h4>صوص فَحْم</h4>
-            <p>مايونيز مدخّن، فلفل أسود، رشة فحم.</p>
-            <span class="price">20 <i>ج.م</i></span>
-          </article>
-
-          <article class="sauce-card">
-            <span class="sauce-dot" style="--dot:#9E6B4E" aria-hidden="true"></span>
-            <h4>سموكي صوص</h4>
-            <p>صوص باربكيو مدخّن بالعسل الأسود.</p>
-            <span class="price">20 <i>ج.م</i></span>
-          </article>
-
-          <article class="sauce-card">
-            <span class="sauce-dot" style="--dot:#D9773F" aria-hidden="true"></span>
-            <h4>عسلي حار</h4>
-            <p>عسل، شطة، ليمون. حلو في الأول وحار في الآخر.</p>
-            <span class="price">20 <i>ج.م</i></span>
-          </article>
-
-        </div>
-      </section>
-
-      <!-- ---------- مشروبات ---------- -->
-      <section class="menu-group" id="drinks" aria-labelledby="drinks-h">
-        <header class="group-head">
-          <span class="group-num" aria-hidden="true">05</span>
-          <h3 id="drinks-h">مشروبات</h3>
-          <p>ساقعة، وبتتقدم في كوب متلج.</p>
-        </header>
-
-        <div class="cards">
-
-          <article class="card">
-            <div class="card-media"><img src="img/cola-glass.jpg" alt="كوب كولا بالثلج" width="400" height="400" loading="lazy"></div>
-            <div class="card-body">
-              <h4>كولا</h4>
-              <p>كوب كبير مليان تلج. تحتوي على كافيين.</p>
-              <div class="card-meta">
-                <span class="kcal">١٥٢ سعرة حرارية</span>
-                <span class="price">25 <i>ج.م</i></span>
-              </div>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-media"><img src="img/shake-cookie.jpg" alt="ميلك شيك شوكولاتة" width="400" height="400" loading="lazy"></div>
-            <div class="card-body">
-              <h4>ميلك شيك شوكولاتة</h4>
-              <p>آيس كريم شوكولاتة، كريمة، وكوكيز مفتّت فوقه.</p>
-              <div class="card-meta">
-                <span class="kcal">٦٤٠ سعرة حرارية</span>
-                <span class="price">65 <i>ج.م</i></span>
-              </div>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-media"><img src="img/shake-bokeh.jpg" alt="ميلك شيك فانيلا" width="400" height="400" loading="lazy"></div>
-            <div class="card-body">
-              <h4>ميلك شيك فانيلا</h4>
-              <p>فانيلا بوردوان، لبن طازة، كريمة مخفوقة.</p>
-              <div class="card-meta">
-                <span class="kcal">٥٢٠ سعرة حرارية</span>
-                <span class="price">60 <i>ج.م</i></span>
-              </div>
-            </div>
-          </article>
-
-        </div>
-      </section>
-
-    </div>
+    <div class="menu" id="menuRoot"></div>
   </section>
 
-  <!-- ======================= الأصناف المميزة ======================= -->
+  <!-- ===================== الأصناف المميزة ===================== -->
   <section class="signature" id="signature">
 
     <article class="sig-panel">
-      <span class="ghost-text ghost-sig" aria-hidden="true">DOUBLE</span>
-      <div class="sig-copy">
+      <span class="ghost-text" aria-hidden="true">DOUBLE</span>
+      <div class="sig-copy reveal">
         <p class="eyebrow">الصنف رقم ٠١</p>
         <h2 class="sig-title">فَحْم دبل</h2>
         <p class="sig-desc">
@@ -425,7 +149,8 @@
 
         <div class="sig-buy">
           <span class="price price-lg">145 <i>ج.م</i></span>
-          <a class="btn btn-solid" href="#menu">زوّده في الطلب</a>
+          <button class="btn btn-solid" type="button" data-add="fahm-double">زوّده في الطلب</button>
+          <a class="btn btn-outline" href="item.html?id=fahm-double">التفاصيل</a>
         </div>
       </div>
       <div class="sig-visual">
@@ -435,8 +160,8 @@
     </article>
 
     <article class="sig-panel sig-alt">
-      <span class="ghost-text ghost-sig" aria-hidden="true">CRISPY</span>
-      <div class="sig-copy">
+      <span class="ghost-text" aria-hidden="true">CRISPY</span>
+      <div class="sig-copy reveal">
         <p class="eyebrow">الصنف رقم ٠٢</p>
         <h2 class="sig-title">كرسبي فَحْم</h2>
         <p class="sig-desc">
@@ -452,7 +177,8 @@
 
         <div class="sig-buy">
           <span class="price price-lg">125 <i>ج.م</i></span>
-          <a class="btn btn-outline" href="#menu">زوّده في الطلب</a>
+          <button class="btn btn-outline" type="button" data-add="crispy-fahm">زوّده في الطلب</button>
+          <a class="btn btn-outline" href="item.html?id=crispy-fahm">التفاصيل</a>
         </div>
       </div>
       <div class="sig-visual">
@@ -463,13 +189,30 @@
 
   </section>
 
-  <!-- ======================= حكايتنا ======================= -->
+  <!-- ===================== بلوك سينمائي ===================== -->
+  <section class="cinema">
+    <div class="cinema-bg" aria-hidden="true">
+      <img src="img/burger-board.jpg" alt="" width="1400" height="900" loading="lazy">
+    </div>
+    <span class="grain" aria-hidden="true"></span>
+    <div class="cinema-copy reveal">
+      <p class="eyebrow">في المطبخ</p>
+      <h2 class="cinema-title">برجر وبطاطا <em>على أصولها</em></h2>
+      <p class="cinema-sub">كل ساندوتش بيتشوى عند الطلب على شبكة فحم حقيقية. مفيش تسخين، ومفيش شغل بالساعة.</p>
+      <div class="cinema-actions">
+        <a class="btn btn-solid" href="item.html?id=fahm-black">شوف فَحْم بلاك</a>
+        <a class="btn btn-outline" href="#story">حكايتنا</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== حكايتنا ===================== -->
   <section class="story" id="story">
-    <div class="story-media">
-      <img src="img/burger-board.jpg" alt="برجر على لوح خشب" width="900" height="1100" loading="lazy">
+    <div class="story-media reveal">
+      <img src="img/burger-smoke.jpg" alt="برجر على لوح خشب" width="900" height="1100" loading="lazy">
     </div>
 
-    <div class="story-copy">
+    <div class="story-copy reveal">
       <p class="eyebrow">حكايتنا</p>
       <h2 class="section-title">بنشوي على فحم، ومش بنستعجل</h2>
       <p class="story-lead">
@@ -495,7 +238,7 @@
     </div>
   </section>
 
-  <!-- ======================= الفروع ======================= -->
+  <!-- ===================== الفروع ===================== -->
   <section class="branches" id="branches">
     <div class="section-head">
       <p class="eyebrow">فروعنا</p>
@@ -505,7 +248,7 @@
 
     <div class="branch-grid">
 
-      <article class="branch-card">
+      <article class="branch-card reveal">
         <h3>فرع المعادي</h3>
         <p class="branch-addr">شارع ٩، المعادي، القاهرة</p>
         <dl class="branch-hours">
@@ -515,7 +258,7 @@
         <a class="btn btn-outline" href="#menu">شوف المنيو</a>
       </article>
 
-      <article class="branch-card">
+      <article class="branch-card reveal">
         <h3>فرع الشيخ زايد</h3>
         <p class="branch-addr">داون تاون مول، الشيخ زايد، الجيزة</p>
         <dl class="branch-hours">
@@ -530,7 +273,7 @@
 
 </main>
 
-<!-- ======================= الفوتر ======================= -->
+<!-- ===================== الفوتر ===================== -->
 <footer class="footer">
   <div class="footer-inner">
 
@@ -554,7 +297,7 @@
     <div class="footer-links">
       <h4>الموقع</h4>
       <a href="#menu">القائمة</a>
-      <a href="#signature">الأصناف المميزة</a>
+      <a href="#showcase">الأصناف</a>
       <a href="#story">حكايتنا</a>
       <a href="#branches">فروعنا</a>
     </div>
@@ -567,5 +310,41 @@
   </div>
 </footer>
 
+<!-- ===================== السلة ===================== -->
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-backdrop" data-close-cart></div>
+  <aside class="drawer-panel" role="dialog" aria-label="سلة الطلبات">
+    <div class="drawer-head">
+      <h3>سلة الطلبات</h3>
+      <button class="drawer-close" type="button" data-close-cart aria-label="اقفل">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="cartBody"></div>
+    <div class="drawer-foot">
+      <div class="drawer-total"><span>الإجمالي</span><strong id="cartTotal">0 ج.م</strong></div>
+      <button class="btn btn-solid btn-block" type="button" id="cartCheckout" data-open-checkout>إتمام الطلب</button>
+      <p class="drawer-note">الأسعار شاملة الضريبة. التوصيل بيتحسب حسب الفرع.</p>
+    </div>
+  </aside>
+</div>
+
+<!-- ===================== تأكيد الطلب ===================== -->
+<div class="modal" id="checkout" role="dialog" aria-label="تأكيد الطلب">
+  <div class="modal-card">
+    <h3>طلبك جاهز</h3>
+    <p>راجع الطلب، وبعدين ابعته على واتساب الفرع عشان يتأكد ويتحضّر.</p>
+    <div class="order-lines" id="orderLines"></div>
+    <div class="modal-actions">
+      <a class="btn btn-solid btn-block" id="waLink" href="https://wa.me/" target="_blank" rel="noopener">ابعت الطلب على واتساب</a>
+      <button class="btn btn-outline btn-block" type="button" data-close-modal>لسه هراجع</button>
+    </div>
+    <p class="drawer-note" style="margin-top:.8rem">دي نسخة عرض: مفيش مطعم حقيقي ورا الرقم، والطلب مش هيتنفّذ.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
 </body>
 </html>
