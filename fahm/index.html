@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فَحْم — برجر على الفحم | القاهرة</title>
+<meta name="description" content="فَحْم — برجر ومشويات على الفحم. لحمة بلدي طازة، عيش بريوش بيتخبز يوميًا، وصوصات بإيدينا. منيو كامل وأسعار.">
+<meta name="theme-color" content="#23392C">
+
+<!-- الخطوط: ملف مولّد فيه خط El Messiri مضمّن (بيشتغل من غير إنترنت) -->
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ==========================================================
+     فلاتر الأصناف — بالـ CSS بس من غير جافاسكريبت
+     الراديو مخفي، واللابلز اللي في .cats هي الأزرار
+     ========================================================== -->
+<input class="filter-radio" type="radio" name="cat" id="cat-all" checked>
+<input class="filter-radio" type="radio" name="cat" id="cat-beef">
+<input class="filter-radio" type="radio" name="cat" id="cat-chicken">
+<input class="filter-radio" type="radio" name="cat" id="cat-sides">
+<input class="filter-radio" type="radio" name="cat" id="cat-sauces">
+<input class="filter-radio" type="radio" name="cat" id="cat-drinks">
+
+<!-- ======================= الهيدر ======================= -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M12 3c2.5 3 1 5 .5 6.5C11.5 12 12 14 13 15"/>
+          <path d="M7 21c0-3 1.5-4.5 3-6"/>
+          <path d="M17 21c0-3-1.5-4.5-3-6"/>
+        </svg>
+      </span>
+      <span class="brand-name">فَحْم</span>
+      <span class="brand-sub">FAHM</span>
+    </a>
+
+    <nav class="nav" aria-label="روابط الموقع">
+      <a href="#menu">القائمة</a>
+      <a href="#signature">الأصناف</a>
+      <a href="#story">حكايتنا</a>
+      <a href="#branches">فروعنا</a>
+    </nav>
+
+    <a class="btn btn-ghost topbar-cta" href="#menu">اطلب الآن</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ======================= الهيرو ======================= -->
+  <section class="hero">
+    <span class="ghost-text" aria-hidden="true">FAHM</span>
+
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">مشويات على الفحم — القاهرة</p>
+
+        <h1 class="hero-title">
+          برجر بيتشوى
+          <span class="line-2">قدامك على الفحم</span>
+        </h1>
+
+        <p class="hero-lead">
+          لحمة بلدي طازة كل يوم، عيش بريوش بيتخبز في المطبخ، وصوصات بنعملها بإيدينا.
+          مفيش حاجة جاهزة، ومفيش حاجة بتتسخّن تاني.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#menu">شوف المنيو</a>
+          <a class="btn btn-outline" href="#branches">فروعنا</a>
+        </div>
+
+        <ul class="hero-stats">
+          <li><strong>١٣٠ جم</strong><span>لحم في الساندوتش</span></li>
+          <li><strong>١٠٠٪</strong><span>فحم بلدي</span></li>
+          <li><strong>١٥ دقيقة</strong><span>من الطلب للتقديم</span></li>
+        </ul>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-blob" aria-hidden="true"></div>
+        <img class="hero-img" src="img/hero-double.jpg" alt="برجر دبل لحم مشوي على الفحم مع جبن شيدر" width="900" height="900">
+        <span class="hero-badge">الأكثر طلبًا</span>
+      </div>
+    </div>
+
+    <a class="scroll-cue" href="#menu" aria-label="انزل للمنيو">
+      <span></span>
+    </a>
+  </section>
+
+  <!-- ======================= شريط متحرك ======================= -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>فحم بلدي</span><span>•</span><span>لحمة طازة كل يوم</span><span>•</span>
+      <span>عيش بريوش بيتخبز في المطبخ</span><span>•</span><span>صوصات بإيدينا</span><span>•</span>
+      <span>فحم بلدي</span><span>•</span><span>لحمة طازة كل يوم</span><span>•</span>
+      <span>عيش بريوش بيتخبز في المطبخ</span><span>•</span><span>صوصات بإيدينا</span><span>•</span>
+    </div>
+  </div>
+
+  <!-- ======================= المنيو ======================= -->
+  <section class="menu-wrap" id="menu">
+    <div class="section-head">
+      <p class="eyebrow">القائمة</p>
+      <h2 class="section-title">اختار اللي يظبط مزاجك</h2>
+      <p class="section-sub">كل الأسعار بالجنيه المصري وشاملة الضريبة.</p>
+    </div>
+
+    <!-- شريط الأصناف -->
+    <nav class="cats" aria-label="أصناف المنيو">
+      <label for="cat-all">
+        <span class="cat-ring"><span class="cat-all">الكل</span></span>
+        <span class="cat-name">الكل</span>
+      </label>
+
+      <label for="cat-beef">
+        <span class="cat-ring"><img src="img/burger-black.jpg" alt="" width="200" height="200"></span>
+        <span class="cat-name">برجر ولحم</span>
+      </label>
+
+      <label for="cat-chicken">
+        <span class="cat-ring"><img src="img/burger-white.jpg" alt="" width="200" height="200"></span>
+        <span class="cat-name">فراخ</span>
+      </label>
+
+      <label for="cat-sides">
+        <span class="cat-ring"><img src="img/fries-basket.jpg" alt="" width="200" height="200"></span>
+        <span class="cat-name">أطباق جانبية</span>
+      </label>
+
+      <label for="cat-sauces">
+        <span class="cat-ring"><img src="img/sauce-bowls.jpg" alt="" width="200" height="200"></span>
+        <span class="cat-name">صوصات</span>
+      </label>
+
+      <label for="cat-drinks">
+        <span class="cat-ring"><img src="img/cola-glass.jpg" alt="" width="200" height="200"></span>
+        <span class="cat-name">مشروبات</span>
+      </label>
+    </nav>
+
+    <div class="menu">
+
+      <!-- ---------- برجر ولحم ---------- -->
+      <section class="menu-group" id="beef" aria-labelledby="beef-h">
+        <header class="group-head">
+          <span class="group-num" aria-hidden="true">01</span>
+          <h3 id="beef-h">برجر ولحم</h3>
+          <p>لحم بلدي مفروم يوميًا، بيتشوى على الفحم عند الطلب.</p>
+        </header>
+
+        <div class="cards">
+
+          <article class="card">
+            <div class="card-media"><img src="img/burger-black.jpg" alt="ساندوتش فحم دبل" width="400" height="400" loading="lazy"></div>
+            <div class="card-body">
+              <h4>فَحْم دبل</h4>
+              <p>شريحتين لحم بلدي ١٣٠ جم، جبن شيدر، بصل مكرمل، مخلل، صوص فحم.</p>
+              <div class="card-meta">
+                <span class="kcal">٨٤٠ سعرة حرارية</span>
+                <span class="price">145 <i>ج.م</i></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-media"><img src="img/burger-bacon.jpg" alt="ساندوتش سموكي فحم" width="400" height="400" loading="lazy"></div>
+            <div class="card-body">
+              <h4>سموكي فَحْم</h4>
+              <p>لحم مدخّن، جبن مونتيري جاك، صوص سموكي، خس أمريكي، طماطم مشوية.</p>
+              <div class="card-meta">
+                <span class="kcal">٧٢٩ سعرة حرارية</span>
+                <span class="price">155 <i>ج.م</i></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-media"><img src="img/burger-sesame.jpg" alt="ساندوتش فحم كلاسيك" width="400" height="400" loading="lazy"></div>
+            <div class="card-body">
+              <h4>فَحْم كلاسيك</h4>
+              <p>شريحة لحم ١٠٠ جم، خس، طماطم، بصل، مخلل، صوص فحم الخاص.</p>
+              <div class="card-meta">
+                <span class="kcal">٥٦٤ سعرة حرارية</span>
+                <span class="price">115 <i>ج.م</i></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-media"><img src="img/burger-board.jpg" alt="ساندوتش فحم حار" width="400" height="400" loading="lazy"></div>
+            <div class="card-body">
+              <h4>فَحْم حار</h4>
+              <p>لحم ١٣٠ جم، جبن بيبر جاك، هالبينو، صوص حار بالعسل.</p>
+              <div class="card-meta">
+                <span class="kcal">٦٩٠ سعرة حرارية</span>
+                <span class="price">135 <i>ج.م</i></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-media"><img src="img/burger-smoke.jpg" alt="ساندوتش فحم بلاك" width="400" height="400" loading="lazy"></div>
+            <div class="card-body">
+              <h4>فَحْم بلاك</h4>
+              <p>لحم ٢٠٠ جم على الفحم، شيدر مدخّن، بصل مقرمش، صوص فحم.</p>
+              <div class="card-meta">
+                <span class="kcal">٩٥٠ سعرة حرارية</span>
+                <span class="price">165 <i>ج.م</i></span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ---------- فراخ ---------- -->
+      <section class="menu-group" id="chicken" aria-labelledby="chicken-h">
+        <header class="group-head">
+          <span class="group-num" aria-hidden="true">02</span>
+          <h3 id="chicken-h">فراخ</h3>
+          <p>دجاج بيتتبّل من الليل، ويتشوى على الفحم أو يتقلى كرسبي.</p>
+        </header>
+
+        <div class="cards">
+
+          <article class="card">
+            <div class="card-media"><img src="img/burger-white.jpg" alt="ساندوتش كرسبي فحم" width="400" height="400" loading="lazy"></div>
+            <div class="card-body">
+              <h4>كرسبي فَحْم</h4>
+              <p>دجاج كرسبي، كول سلو، صوص عسلي حار، مخلل.</p>
+              <div class="card-meta">
+                <span class="kcal">٦٩٣ سعرة حرارية</span>
+                <span class="price">125 <i>ج.م</i></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-media"><img src="img/burger-hand.jpg" alt="ساندوتش جريلد تشيكن" width="400" height="400" loading="lazy"></div>
+            <div class="card-body">
+              <h4>جريلد تشيكن</h4>
+              <p>صدر دجاج مشوي على الفحم، شيدر، خس أمريكي، صوص ماسترد.</p>
+              <div class="card-meta">
+                <span class="kcal">٦١٠ سعرة حرارية</span>
+                <span class="price">130 <i>ج.م</i></span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ---------- أطباق جانبية ---------- -->
+      <section class="menu-group" id="sides" aria-labelledby="sides-h">
+        <header class="group-head">
+          <span class="group-num" aria-hidden="true">03</span>
+          <h3 id="sides-h">أطباق جانبية</h3>
+          <p>حاجات صغيرة بتكمّل الساندوتش من غير ما تسرق منه.</p>
+        </header>
+
+        <div class="cards">
+
+          <article class="card">
+            <div class="card-media"><img src="img/fries-basket.jpg" alt="بطاطس مقلية" width="400" height="400" loading="lazy"></div>
+            <div class="card-body">
+              <h4>بطاطس فَحْم</h4>
+              <p>بطاطس مقرمشة بالملح والروزماري، مقليّة مرتين.</p>
+              <div class="card-meta">
+                <span class="kcal">٣٤٤ سعرة حرارية</span>
+                <span class="price">45 <i>ج.م</i></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-media"><img src="img/fries-cups.jpg" alt="فرايز لودد" width="400" height="400" loading="lazy"></div>
+            <div class="card-body">
+              <h4>فرايز لودد</h4>
+              <p>بطاطس، لحم مفروم، جبن شيدر سايح، صوص فحم، بصل أخضر.</p>
+              <div class="card-meta">
+                <span class="kcal">١٢٨٨ سعرة حرارية</span>
+                <span class="price">85 <i>ج.م</i></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-media"><img src="img/wings-tray.jpg" alt="أجنحة دجاج مشوية" width="400" height="400" loading="lazy"></div>
+            <div class="card-body">
+              <h4>وينجز سموكي — ٦ قطع</h4>
+              <p>أجنحة مشوية، صوص سموكي، رانش شيبوتلي جنبه.</p>
+              <div class="card-meta">
+                <span class="kcal">٨٩٠ سعرة حرارية</span>
+                <span class="price">95 <i>ج.م</i></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-media"><img src="img/fries-dip.jpg" alt="بطاطس مع صوص" width="400" height="400" loading="lazy"></div>
+            <div class="card-body">
+              <h4>بطاطس بالصوص</h4>
+              <p>بطاطس مقلية مع أي صوص من اختيارك.</p>
+              <div class="card-meta">
+                <span class="kcal">٤١٠ سعرة حرارية</span>
+                <span class="price">55 <i>ج.م</i></span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ---------- صوصات ---------- -->
+      <section class="menu-group" id="sauces" aria-labelledby="sauces-h">
+        <header class="group-head">
+          <span class="group-num" aria-hidden="true">04</span>
+          <h3 id="sauces-h">صوصات</h3>
+          <p>بتتعمل في المطبخ كل يوم، وبتتقدم في برطمان صغير.</p>
+        </header>
+
+        <div class="sauce-row">
+
+          <article class="sauce-card">
+            <span class="sauce-dot" style="--dot:#C7A296" aria-hidden="true"></span>
+            <h4>صوص فَحْم</h4>
+            <p>مايونيز مدخّن، فلفل أسود، رشة فحم.</p>
+            <span class="price">20 <i>ج.م</i></span>
+          </article>
+
+          <article class="sauce-card">
+            <span class="sauce-dot" style="--dot:#9E6B4E" aria-hidden="true"></span>
+            <h4>سموكي صوص</h4>
+            <p>صوص باربكيو مدخّن بالعسل الأسود.</p>
+            <span class="price">20 <i>ج.م</i></span>
+          </article>
+
+          <article class="sauce-card">
+            <span class="sauce-dot" style="--dot:#D9773F" aria-hidden="true"></span>
+            <h4>عسلي حار</h4>
+            <p>عسل، شطة، ليمون. حلو في الأول وحار في الآخر.</p>
+            <span class="price">20 <i>ج.م</i></span>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ---------- مشروبات ---------- -->
+      <section class="menu-group" id="drinks" aria-labelledby="drinks-h">
+        <header class="group-head">
+          <span class="group-num" aria-hidden="true">05</span>
+          <h3 id="drinks-h">مشروبات</h3>
+          <p>ساقعة، وبتتقدم في كوب متلج.</p>
+        </header>
+
+        <div class="cards">
+
+          <article class="card">
+            <div class="card-media"><img src="img/cola-glass.jpg" alt="كوب كولا بالثلج" width="400" height="400" loading="lazy"></div>
+            <div class="card-body">
+              <h4>كولا</h4>
+              <p>كوب كبير مليان تلج. تحتوي على كافيين.</p>
+              <div class="card-meta">
+                <span class="kcal">١٥٢ سعرة حرارية</span>
+                <span class="price">25 <i>ج.م</i></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-media"><img src="img/shake-cookie.jpg" alt="ميلك شيك شوكولاتة" width="400" height="400" loading="lazy"></div>
+            <div class="card-body">
+              <h4>ميلك شيك شوكولاتة</h4>
+              <p>آيس كريم شوكولاتة، كريمة، وكوكيز مفتّت فوقه.</p>
+              <div class="card-meta">
+                <span class="kcal">٦٤٠ سعرة حرارية</span>
+                <span class="price">65 <i>ج.م</i></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-media"><img src="img/shake-bokeh.jpg" alt="ميلك شيك فانيلا" width="400" height="400" loading="lazy"></div>
+            <div class="card-body">
+              <h4>ميلك شيك فانيلا</h4>
+              <p>فانيلا بوردوان، لبن طازة، كريمة مخفوقة.</p>
+              <div class="card-meta">
+                <span class="kcal">٥٢٠ سعرة حرارية</span>
+                <span class="price">60 <i>ج.م</i></span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+    </div>
+  </section>
+
+  <!-- ======================= الأصناف المميزة ======================= -->
+  <section class="signature" id="signature">
+
+    <article class="sig-panel">
+      <span class="ghost-text ghost-sig" aria-hidden="true">DOUBLE</span>
+      <div class="sig-copy">
+        <p class="eyebrow">الصنف رقم ٠١</p>
+        <h2 class="sig-title">فَحْم دبل</h2>
+        <p class="sig-desc">
+          شريحتين لحم بلدي ١٣٠ جم، بيتشووا على الفحم لحد ما ياخدوا لون الفحم،
+          وبعدها شيدر سايح وبصل مكرمل ومخلل. ساندوتش تقيل بالمعنى الحلو.
+        </p>
+
+        <div class="sig-facts">
+          <span><strong>٨٤٠</strong> سعرة حرارية</span>
+          <span><strong>٢٦٠ جم</strong> لحم</span>
+          <span><strong>بريوش</strong> بيتخبز يوميًا</span>
+        </div>
+
+        <div class="sig-buy">
+          <span class="price price-lg">145 <i>ج.م</i></span>
+          <a class="btn btn-solid" href="#menu">زوّده في الطلب</a>
+        </div>
+      </div>
+      <div class="sig-visual">
+        <div class="sig-blob" aria-hidden="true"></div>
+        <img src="img/hero-double.jpg" alt="برجر دبل لحم على الفحم" width="900" height="900" loading="lazy">
+      </div>
+    </article>
+
+    <article class="sig-panel sig-alt">
+      <span class="ghost-text ghost-sig" aria-hidden="true">CRISPY</span>
+      <div class="sig-copy">
+        <p class="eyebrow">الصنف رقم ٠٢</p>
+        <h2 class="sig-title">كرسبي فَحْم</h2>
+        <p class="sig-desc">
+          دجاج متبّل من الليل، مغطّى بخلطة مقرمشة، ومقلي على حرارة واحدة
+          لحد ما يبقى مقرمش من برّه وطري من جوّه. كول سلو وصوص عسلي حار يكملوه.
+        </p>
+
+        <div class="sig-facts">
+          <span><strong>٦٩٣</strong> سعرة حرارية</span>
+          <span><strong>١٤٠ جم</strong> دجاج</span>
+          <span><strong>كول سلو</strong> طازة</span>
+        </div>
+
+        <div class="sig-buy">
+          <span class="price price-lg">125 <i>ج.م</i></span>
+          <a class="btn btn-outline" href="#menu">زوّده في الطلب</a>
+        </div>
+      </div>
+      <div class="sig-visual">
+        <div class="sig-blob" aria-hidden="true"></div>
+        <img src="img/burger-white.jpg" alt="ساندوتش دجاج كرسبي" width="900" height="900" loading="lazy">
+      </div>
+    </article>
+
+  </section>
+
+  <!-- ======================= حكايتنا ======================= -->
+  <section class="story" id="story">
+    <div class="story-media">
+      <img src="img/burger-board.jpg" alt="برجر على لوح خشب" width="900" height="1100" loading="lazy">
+    </div>
+
+    <div class="story-copy">
+      <p class="eyebrow">حكايتنا</p>
+      <h2 class="section-title">بنشوي على فحم، ومش بنستعجل</h2>
+      <p class="story-lead">
+        بدأنا بمشوى واحد وحواليه أربع كراسي. الفكرة كانت بسيطة: لحمة حقيقية،
+        نار حقيقية، ومفيش اختصارات. لحد اليوم كل ساندوتش بيتشوى عند الطلب،
+        ومحدش بياخد ساندوتش اتسخّن تاني.
+      </p>
+
+      <ul class="story-list">
+        <li>
+          <span class="num">01</span>
+          <div><h4>لحمة بلدي طازة</h4><p>بتتفرم كل يوم في المطبخ، مش بتتخزن.</p></div>
+        </li>
+        <li>
+          <span class="num">02</span>
+          <div><h4>فحم بلدي ١٠٠٪</h4><p>طعم الدخان اللي بيفرق عن أي مشوى تاني.</p></div>
+        </li>
+        <li>
+          <span class="num">03</span>
+          <div><h4>صوصات بإيدينا</h4><p>كل صوص بيتعمل على دفعات صغيرة كل يوم.</p></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ======================= الفروع ======================= -->
+  <section class="branches" id="branches">
+    <div class="section-head">
+      <p class="eyebrow">فروعنا</p>
+      <h2 class="section-title">تعالى، أو خلّينا نوصّلك</h2>
+      <p class="section-sub">توصيل داخل نطاق كل فرع. آخر أوردر قبل الإقفال بنص ساعة.</p>
+    </div>
+
+    <div class="branch-grid">
+
+      <article class="branch-card">
+        <h3>فرع المعادي</h3>
+        <p class="branch-addr">شارع ٩، المعادي، القاهرة</p>
+        <dl class="branch-hours">
+          <div><dt>السبت — الخميس</dt><dd>١٢ ظهرًا — ٢ صباحًا</dd></div>
+          <div><dt>الجمعة</dt><dd>٢ عصرًا — ٢ صباحًا</dd></div>
+        </dl>
+        <a class="btn btn-outline" href="#menu">شوف المنيو</a>
+      </article>
+
+      <article class="branch-card">
+        <h3>فرع الشيخ زايد</h3>
+        <p class="branch-addr">داون تاون مول، الشيخ زايد، الجيزة</p>
+        <dl class="branch-hours">
+          <div><dt>السبت — الخميس</dt><dd>١ ظهرًا — ١ صباحًا</dd></div>
+          <div><dt>الجمعة</dt><dd>٢ عصرًا — ١ صباحًا</dd></div>
+        </dl>
+        <a class="btn btn-outline" href="#menu">شوف المنيو</a>
+      </article>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- ======================= الفوتر ======================= -->
+<footer class="footer">
+  <div class="footer-inner">
+
+    <div class="footer-brand">
+      <span class="brand-name">فَحْم</span>
+      <p>برجر ومشويات على الفحم — القاهرة.</p>
+    </div>
+
+    <div class="footer-note">
+      <h4>ملاحظة الحساسية</h4>
+      <p>
+        الأكل بيتحضّر في مطبخ فيه ألبان، بيض، قمح، سمسم، فول سوداني ومكسّرات.
+        لو عندك حساسية من أي حاجة، قول لنا قبل الطلب.
+      </p>
+      <p>
+        البالغين محتاجين حوالي ٢٠٠٠ سعرة حرارية في اليوم، والأطفال من ٤ لـ١٣ سنة
+        من ١٢٠٠ لـ١٥٠٠ سعرة. الأسعار شاملة ضريبة القيمة المضافة.
+      </p>
+    </div>
+
+    <div class="footer-links">
+      <h4>الموقع</h4>
+      <a href="#menu">القائمة</a>
+      <a href="#signature">الأصناف المميزة</a>
+      <a href="#story">حكايتنا</a>
+      <a href="#branches">فروعنا</a>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 فَحْم. كل الحقوق محفوظة.</p>
+    <p class="footer-demo">نموذج تصميم — المحتوى والأسعار تجريبية. الصور من Unsplash.</p>
+  </div>
+</footer>
+
+</body>
+</html>
