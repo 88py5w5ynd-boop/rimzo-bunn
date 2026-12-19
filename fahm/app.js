@@ -328,73 +328,76 @@
     var it = byId(id) || byId('fahm-double');
     document.title = it.name + ' — فَحْم';
 
+    var group = GROUPS.filter(function (g) { return g.id === it.group; })[0] || GROUPS[0];
+
     $('#itemCrumb').textContent = it.name;
+    $('#itemEyebrow').textContent = group.name;
     $('#itemName').textContent = it.name;
     $('#itemEn').textContent = it.en;
+    $('#itemGhost').textContent = it.en;
     $('#itemDesc').textContent = it.desc;
     $('#itemPrice').innerHTML = it.price + ' <i>ج.م</i>';
     $('#itemImg').src = it.img;
     $('#itemImg').alt = it.name;
-    $('#itemFacts').innerHTML =
-      '<span><strong>' + ar(it.kcal) + '</strong> سعرة حرارية</span>' +
-      '<span><strong>' + it.price + ' ج.م</strong></span>' +
-      '<span>' + GROUPS.filter(function (g) { return g.id === it.group; })[0].name + '</span>';
+
+    var badge = $('#itemBadge');
+    if (badge) {
+      if (it.badge) { badge.textContent = it.badge; badge.hidden = false; }
+      else { badge.hidden = true; }
+    }
+
     $('#itemIngredients').innerHTML = it.ingredients.map(function (x) { return '<li>' + x + '</li>'; }).join('');
+
+    $('#itemSpecs').innerHTML =
+      '<div><dt>السعرات الحرارية</dt><dd>' + ar(it.kcal) + ' سعرة</dd></div>' +
+      '<div><dt>القسم</dt><dd>' + group.name + '</dd></div>' +
+      '<div><dt>وقت التحضير</dt><dd>١٠–١٥ دقيقة</dd></div>' +
+      '<div><dt>حساسية محتملة</dt><dd>ممكن يحتوي على جلوتين وألبان</dd></div>';
+
     var addBtn = $('#itemAdd');
     addBtn.setAttribute('data-add', it.id);
     addBtn.textContent = 'ضيفه للسلة';
 
-    var ring = $('#chipRing');
-    if (ring) {
-      ring.innerHTML = it.ingredients.map(function (x) {
-        return '<span class="chip">' + x + '</span>';
-      }).join('');
-    }
+    /* الصنف اللي قبله واللي بعده — زي تنقّل الفيديو بين الأصناف */
+    var idx = MENU.indexOf(it);
+    var prev = MENU[(idx - 1 + MENU.length) % MENU.length];
+    var next = MENU[(idx + 1) % MENU.length];
+    var pv = $('#itemPrev'), nx = $('#itemNext');
+    if (pv) { pv.href = 'item.html?id=' + prev.id; pv.querySelector('strong').textContent = prev.name; }
+    if (nx) { nx.href = 'item.html?id=' + next.id; nx.querySelector('strong').textContent = next.name; }
 
     var rel = MENU.filter(function (x) { return x.group === it.group && x.id !== it.id; }).slice(0, 3);
+    if (rel.length < 3) {
+      MENU.forEach(function (x) {
+        if (rel.length < 3 && x.id !== it.id && rel.indexOf(x) === -1) rel.push(x);
+      });
+    }
     $('#relatedGrid').innerHTML = rel.map(cardHTML).join('');
 
-    var plateEl = $('.item-plate');
-    if (!reduceMotion && ring && plateEl && window.innerWidth >= 900) {
-      var chips = $$('.chip', ring);
-      var n = chips.length || 1;
-      var spin = 0, drag = false, startX = 0, base = 0;
-      function place() {
-        var R = plateEl.offsetWidth / 2 + 10;
-        chips.forEach(function (el, i) {
-          var a = spin + (360 / n) * i;
-          var depth = Math.sin(a * Math.PI / 180);
-          el.style.transform = 'translate(-50%,-50%) rotate(' + a.toFixed(2) + 'deg) translateY(' + (-R).toFixed(1) + 'px) rotate(' + (-a).toFixed(2) + 'deg)';
-          el.style.opacity = (0.5 + 0.5 * ((depth + 1) / 2)).toFixed(2);
-          el.style.zIndex = depth > 0 ? 4 : 1;
-        });
-      }
-      (function loop() {
-        if (!drag) { spin = base + (performance.now() / 42) % 360; place(); }
-        requestAnimationFrame(loop);
+    /* الصينية بتتمايل في مساحة 3D: انحراف هادي + استجابة للماوس */
+    var tray = $('#itemPlate');
+    var stage = $('.item-stage');
+    if (tray && stage && !reduceMotion) {
+      var t0 = performance.now(), tx = 0, ty = 0, cx = 0, cy = 0;
+      (function tick() {
+        var t = (performance.now() - t0) / 1000;
+        var ax = Math.sin(t * 0.55) * 3.4;
+        var ay = Math.cos(t * 0.42) * 2.6;
+        cx += (tx - cx) * 0.07;
+        cy += (ty - cy) * 0.07;
+        tray.style.transform = 'rotateY(' + (ax + cx).toFixed(2) + 'deg) rotateX(' + (ay + cy).toFixed(2) + 'deg) rotateZ(-1.5deg)';
+        requestAnimationFrame(tick);
       })();
-      var stage = $('.item-stage');
-      stage.addEventListener('pointerdown', function (e) { drag = true; startX = e.clientX; });
-      window.addEventListener('pointerup', function () { drag = false; base = spin; });
-      window.addEventListener('pointermove', function (e) {
-        if (!drag) return;
-        spin = base + (e.clientX - startX) * 0.7;
-        place();
-      });
-      place();
+      if (!isTouch) {
+        stage.addEventListener('pointermove', function (e) {
+          var r = stage.getBoundingClientRect();
+          tx = ((e.clientX - r.left) / r.width - 0.5) * 13;
+          ty = -((e.clientY - r.top) / r.height - 0.5) * 10;
+        });
+        stage.addEventListener('pointerleave', function () { tx = 0; ty = 0; });
+      }
     }
 
-    var plate = $('.item-plate');
-    if (plate && !isTouch && !reduceMotion) {
-      var stage2 = $('.item-stage');
-      stage2.addEventListener('pointermove', function (e) {
-        var r = stage2.getBoundingClientRect();
-        var dx = (e.clientX - r.left) / r.width - 0.5;
-        var dy = (e.clientY - r.top) / r.height - 0.5;
-        plate.style.transform = 'rotateY(' + (dx * 16).toFixed(2) + 'deg) rotateX(' + (-dy * 14).toFixed(2) + 'deg)';
-      });
-      stage2.addEventListener('pointerleave', function () { plate.style.transform = ''; });
-    }
     bindTilt();
     bindReveal();
   }
